@@ -107,6 +107,8 @@ const CAMS = [
     fallback: 'https://beachcam.meo.pt/livecams/lagide/',
     link:    'https://beachcam.meo.pt/livecams/lagide/',
     source:  'MEO Beachcam',
+    viewLabel: 'Lagide',
+    views:   [{ key: 'baleal', label: 'Baleal', type: 'hls', embed: 'https://video-auth1.iol.pt/beachcam/bcbalealgeral/playlist.m3u8', link: 'https://beachcam.meo.pt/livecams/peniche-baleal-panoramica/' }],   // MEO's partner feeds
   },
   {
     id:      'peniche-supertubos',
@@ -125,6 +127,8 @@ const CAMS = [
     fallback: 'https://beachcam.meo.pt/livecams/peniche-supertubos/',
     link:    'https://beachcam.meo.pt/livecams/peniche-supertubos/',
     source:  'MEO Beachcam',
+    viewLabel: 'Supertubos',
+    views:   [{ key: 'molhe', label: 'Molhe Leste', type: 'hls', embed: 'https://video-auth1.iol.pt/beachcam/bcmolheleste/playlist.m3u8', link: 'https://beachcam.meo.pt/livecams/peniche-molhe-leste/' }],   // MEO's partner feeds
   },
   {
     id:      'praia-das-macas',

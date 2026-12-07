@@ -4,8 +4,8 @@
    D1 database DB (surf-history); optional rate limiters RL_READ, RL_WRITE,
    RL_AUTH, RL_ADMIN.
    Triggers: a Cron Trigger every hour, e.g. "5 * * * *".
-   Build 2ab3c6602f. */
-const WORKER_BUILD = '2ab3c6602f';
+   Build 7ae2a030bd. */
+const WORKER_BUILD = '7ae2a030bd';
 
 /* ===== spots.js ===== */
 /* Spots: the cams and their local knowledge — shared by index.html (live cams) and week.html (16-day outlook).
@@ -117,6 +117,8 @@ const CAMS = [
     fallback: 'https://beachcam.meo.pt/livecams/lagide/',
     link:    'https://beachcam.meo.pt/livecams/lagide/',
     source:  'MEO Beachcam',
+    viewLabel: 'Lagide',
+    views:   [{ key: 'baleal', label: 'Baleal', type: 'hls', embed: 'https://video-auth1.iol.pt/beachcam/bcbalealgeral/playlist.m3u8', link: 'https://beachcam.meo.pt/livecams/peniche-baleal-panoramica/' }],   // MEO's partner feeds
   },
   {
     id:      'peniche-supertubos',
@@ -135,6 +137,8 @@ const CAMS = [
     fallback: 'https://beachcam.meo.pt/livecams/peniche-supertubos/',
     link:    'https://beachcam.meo.pt/livecams/peniche-supertubos/',
     source:  'MEO Beachcam',
+    viewLabel: 'Supertubos',
+    views:   [{ key: 'molhe', label: 'Molhe Leste', type: 'hls', embed: 'https://video-auth1.iol.pt/beachcam/bcmolheleste/playlist.m3u8', link: 'https://beachcam.meo.pt/livecams/peniche-molhe-leste/' }],   // MEO's partner feeds
   },
   {
     id:      'praia-das-macas',
