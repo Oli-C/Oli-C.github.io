@@ -4,8 +4,8 @@
    D1 database DB (surf-history); optional rate limiters RL_READ, RL_WRITE,
    RL_AUTH, RL_ADMIN.
    Triggers: a Cron Trigger every hour, e.g. "5 * * * *".
-   Build 5f0ea479e2. */
-const WORKER_BUILD = '5f0ea479e2';
+   Build cc24749009. */
+const WORKER_BUILD = 'cc24749009';
 
 /* ===== spots.js ===== */
 /* Spots: the cams and their local knowledge — shared by index.html (live cams) and week.html (16-day outlook).
@@ -111,13 +111,7 @@ const CAMS = [
       swell: [280, 20], size: [0.9, 3.0], period: 9, exposure: 0.6, wind: [120, 230], tide: { range: [0.45, 0.95], dir: 'rising', text: 'mid to high, on the push' },
       notes: 'Left-hand reef over flat rock and sand on the north side of the peninsula, facing almost the opposite way to Supertubos: it wants N–NW swell and a S wind, the setup that blows Supertubos onshore. Mid to high tide on the push; urchins, and a competitive crowd when it’s on.',
     },
-    type:    'hls',
-    embed:   'https://deliverys5.quanteec.com/contents/encodings/live/d2d6a6b5-eeee-4850-3134-3530-6d61-63-8b84-8bfc9f91f211d/master.m3u8',
-    poster:  'https://deliverys5.quanteec.com/contents/encodings/live/d2d6a6b5-eeee-4850-3134-3530-6d61-63-8b84-8bfc9f91f211d/poster.jpg',
-    fallback: 'https://gosurf.fr/webcam/fr/102/Peniche-Praia-do-Lagide',
-    link:    'https://gosurf.fr/webcam/fr/102/Peniche-Praia-do-Lagide',
-    source:  'MEO Beachcam via viewsurf',
-    thumb:   'https://films.viewsurf.com/BClagide_1_1.stream/media.jpg',
+    type:    'none',   // viewsurf's cam stopped on 3 Sep 2026
   },
   {
     id:      'peniche-supertubos',
@@ -130,13 +124,7 @@ const CAMS = [
       swell: [210, 310], size: [1.0, 3.0], period: 10, exposure: 0.7, wind: [340, 100], tide: { range: [0.3, 1], dir: null, text: 'mid to high' },
       notes: 'Shallow sandbanks that throw hollow A-frames, the WSL contest wave: a W–SW groundswell and a N to NE wind, mid to high tide; head-high to double overhead, heavy closeouts when it’s huge. Expert when it’s on, crowded enough to be dangerous; best in autumn, mostly flat in summer.',
     },
-    type:    'hls',
-    embed:   'https://ds1-cache.quanteec.com/contents/encodings/live/d0b0b725-f0cd-4ac6-3234-3530-6d61-63-9da6-3f3819b83f9ad/master.m3u8',
-    poster:  'https://ds1-cache.quanteec.com/contents/encodings/live/d0b0b725-f0cd-4ac6-3234-3530-6d61-63-9da6-3f3819b83f9ad/poster.jpg',
-    fallback: 'https://gosurf.fr/webcam/fr/103/Peniche-Praia-do-Supertubos',
-    link:    'https://gosurf.fr/webcam/fr/103/Peniche-Praia-do-Supertubos',
-    source:  'MEO Beachcam via viewsurf',
-    thumb:   'https://films.viewsurf.com/BCsupertubos_1_1.stream/media.jpg',
+    type:    'none',   // viewsurf's cam stopped on 3 Sep 2026
   },
   {
     id:      'praia-das-macas',
@@ -385,12 +373,10 @@ const CAMS = [
     lat: 38.6376, lng: -9.2354, faces: 248,   // facing from Sentinel-2 shorelines, checked against OSM (2026-11-02)
     best: { ...CAPARICA, size: [0.6, 1.8], notes: 'The southernmost beach between the groynes: a powerful right that starts over the jetty rocks and runs onto the sand, lefts and rights in front of them; fewer people than CDS on weekdays.' + CAPARICA.notes },
     type:    'hls',
-    // MEO's partner feeds (their partners' embedded player), not published
-    // ones: straight out past the groyne, and the wide look south from
-    // Barracuda. If they stop, set type back to 'none' and drop the view.
+    // MEO's partner feed (their partners' embedded player), not a published
+    // one: straight out past the groyne. If it stops, set type back to 'none'.
+    // The Barracuda view south went 404 in Dec 2026 and was dropped.
     embed:   'https://video-auth1.iol.pt/beachcam/bccaparicanovapraia/playlist.m3u8',
-    viewLabel: 'Out past the groyne',
-    views:   [{ key: 'south', label: 'south', type: 'hls', embed: 'https://video-auth1.iol.pt/beachcam/bcbarracuda/playlist.m3u8' }],
     fallback: 'https://beachcam.meo.pt/livecams/costa-da-caparica-praia-nova/',
     link:    'https://beachcam.meo.pt/livecams/costa-da-caparica-praia-nova/',
     source:  'MEO Beachcam',
@@ -448,13 +434,7 @@ const CAMS = [
     tags:    ['beach break', 'west facing', 'caparica', 'almada'],
     lat: 38.6002, lng: -9.2094, faces: 252,   // facing from Sentinel-2 shorelines, checked against OSM (2026-11-02)
     best: { ...CAPARICA, size: [0.6, 2.2], notes: 'Further south under the cliffs, where the longshore drift builds the most consistent banks: often the best waves and the fewest people on the Caparica stretch.' + CAPARICA.notes },
-    type:    'video',
-    embed:   'https://www.youtube-nocookie.com/embed/9K9f_tgRDXI?autoplay=1&mute=1&playsinline=1&rel=0',
-    link:    'https://www.youtube.com/watch?v=9K9f_tgRDXI',
-    source:  'Playocean (YouTube)',
-    thumb:   'https://i.ytimg.com/vi/9K9f_tgRDXI/hqdefault_live.jpg',
-    viewLabel: 'Infante',
-    views:   [{ key: 'sereia', label: 'Sereia', type: 'hls', embed: 'https://video-auth1.iol.pt/beachcam/bcwaikiki/playlist.m3u8' }],   // MEO's partner feeds
+    type:    'none',   // Playocean's stream ended 10 Nov 2026; MEO's Sereia feed went 404 in Dec 2026
   },
   {
     id:      'fonte-da-telha',
