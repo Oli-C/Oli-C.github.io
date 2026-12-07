@@ -101,7 +101,12 @@ const CAMS = [
       swell: [280, 20], size: [0.9, 3.0], period: 9, exposure: 0.6, wind: [120, 230], tide: { range: [0.45, 0.95], dir: 'rising', text: 'mid to high, on the push' },
       notes: 'Left-hand reef over flat rock and sand on the north side of the peninsula, facing almost the opposite way to Supertubos: it wants N–NW swell and a S wind, the setup that blows Supertubos onshore. Mid to high tide on the push; urchins, and a competitive crowd when it’s on.',
     },
-    type:    'none',   // viewsurf's cam stopped on 3 Sep 2026
+    type:    'hls',
+    // viewsurf's copy stopped on 3 Sep 2026; MEO's partner feed still runs (see Bicas)
+    embed:   'https://video-auth1.iol.pt/beachcam/bclagide/playlist.m3u8',
+    fallback: 'https://beachcam.meo.pt/livecams/lagide/',
+    link:    'https://beachcam.meo.pt/livecams/lagide/',
+    source:  'MEO Beachcam',
   },
   {
     id:      'peniche-supertubos',
@@ -114,7 +119,12 @@ const CAMS = [
       swell: [210, 310], size: [1.0, 3.0], period: 10, exposure: 0.7, wind: [340, 100], tide: { range: [0.3, 1], dir: null, text: 'mid to high' },
       notes: 'Shallow sandbanks that throw hollow A-frames, the WSL contest wave: a W–SW groundswell and a N to NE wind, mid to high tide; head-high to double overhead, heavy closeouts when it’s huge. Expert when it’s on, crowded enough to be dangerous; best in autumn, mostly flat in summer.',
     },
-    type:    'none',   // viewsurf's cam stopped on 3 Sep 2026
+    type:    'hls',
+    // viewsurf's copy stopped on 3 Sep 2026; MEO's partner feed still runs (see Bicas)
+    embed:   'https://video-auth1.iol.pt/beachcam/bcsupertubos/playlist.m3u8',
+    fallback: 'https://beachcam.meo.pt/livecams/peniche-supertubos/',
+    link:    'https://beachcam.meo.pt/livecams/peniche-supertubos/',
+    source:  'MEO Beachcam',
   },
   {
     id:      'praia-das-macas',
