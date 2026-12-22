@@ -679,6 +679,9 @@ body.pills-away .pill { animation-play-state: running, paused; }
 .mixes > .yr:first-child {
   margin-top: 0;
 }
+/* Cancels most of the .mixes flex gap under a year, so it sits as close to
+   its first card as "now playing" does to the video. */
+.mixes > .yr { margin-bottom: -6px; }
 .yr-line {
   flex: 1;
   height: 5px;
@@ -702,6 +705,28 @@ body.pills-away .pill { animation-play-state: running, paused; }
 /* Upcoming divider — accent instead of fg so the section reads as "not yet
    another year", without breaking the divider rhythm. */
 .yr-up .yr-num { color: var(--accent-ink); }
+
+/* Page footer: the email again and a way back up, so the list has an ending. */
+.foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+  padding: 0 14px;
+  font-family: 'Anek Kannada', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.foot a {
+  padding: 14px 0; /* 44px touch height */
+  color: var(--fg-muted);
+  text-decoration: none;
+  transition: color 220ms var(--ease);
+}
+.foot a:hover, .foot a:focus-visible { color: var(--accent-ink); }
+.foot-mail { text-transform: none; letter-spacing: 0.06em; font-size: 11px; }
 
 /* Card */
 .mix {
@@ -838,6 +863,7 @@ body.pills-away .pill { animation-play-state: running, paused; }
   overflow: hidden;
   text-overflow: ellipsis;
   word-break: break-word;
+  text-wrap: balance; /* no lone word on the second line */
   /* The line-clamp's overflow:hidden clips the magnetic letters (they glide
      up to ~9px); padding gives them room inside the clip box and the negative
      margin cancels it so the layout doesn't shift. */
@@ -1031,13 +1057,14 @@ body.pills-away .pill { animation-play-state: running, paused; }
   .mix-art { width: 72px; }
   /* Same tuck ratio as desktop (~95% of the art column). */
   .mix-body { padding-left: 68px; }
-  .mix-title { font-size: 11.5px; -webkit-line-clamp: 3; }
-  .mix-meta { font-size: 9px; gap: 6px; }
-  .mix-tag { font-size: 7.5px; padding: 4px 3px 2px; padding-right: calc(3px - 0.1em); letter-spacing: 0.1em; }
+  .mix-title { font-size: 12px; -webkit-line-clamp: 3; }
+  .mix-meta { font-size: 10px; gap: 6px; }
+  .mix-tag { font-size: 8px; padding: 4px 3px 2px; padding-right: calc(3px - 0.1em); letter-spacing: 0.1em; }
   .mix-plat { width: 20px; height: 20px; }
   .mix-right { gap: 6px; }
 
   .yr { margin: 14px 0 6px; }
+  .mixes > .yr { margin-bottom: -4px; }
 }
 
 @media (max-width: 400px) {
