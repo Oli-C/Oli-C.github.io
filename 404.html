@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Not found · allfield</title>
+<link rel="icon" type="image/jpeg" href="/assets/favicon.jpg">
+<meta name="theme-color" content="#101820" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#d7d2cb" media="(prefers-color-scheme: light)">
+<style>
+  @font-face {
+    font-family: 'Anek Kannada';
+    src: url('/assets/fonts/anek-kannada-latin.woff2') format('woff2');
+    font-weight: 400 700;
+    font-stretch: 125%;
+    font-display: swap;
+  }
+  :root { --bg: #101820; --ink: #e8e3d6; --muted: #8d949b; --accent: #ff7a1a; --border: rgba(255,255,255,.16); }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #d7d2cb; --ink: #1d1b18; --muted: #5c5850; --accent: #c2500a; --border: rgba(0,0,0,.2); }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; min-height: 100dvh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    padding: 24px; text-align: center;
+    background: var(--bg); color: var(--ink);
+    font-family: 'Anek Kannada', system-ui, sans-serif;
+  }
+  h1 { margin: 0; font-size: clamp(44px, 12vw, 72px); font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+  h1 a { color: inherit; text-decoration: none; }
+  p { margin: 0; color: var(--muted); font-size: 15px; letter-spacing: 0.05em; }
+  .back {
+    margin-top: 10px; padding: 11px 22px; border: 1px solid var(--border); border-radius: 999px;
+    color: var(--accent); text-decoration: none; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .back:hover, .back:focus-visible { border-color: var(--accent); }
+</style>
+</head>
+<body>
+  <h1><a href="/">allfield</a></h1>
+  <p>nothing at this address</p>
+  <a class="back" href="/">back to the mixes</a>
+</body>
+</html>
