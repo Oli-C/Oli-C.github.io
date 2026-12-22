@@ -1057,7 +1057,7 @@ body.pills-away .pill { animation-play-state: running, paused; }
   .mix-art { width: 72px; }
   /* Same tuck ratio as desktop (~95% of the art column). */
   .mix-body { padding-left: 68px; }
-  .mix-title { font-size: 12px; -webkit-line-clamp: 3; }
+  .mix-title { font-size: 12px; line-height: 1.22; -webkit-line-clamp: 3; }
   .mix-meta { font-size: 10px; gap: 6px; }
   .mix-tag { font-size: 8px; padding: 4px 3px 2px; padding-right: calc(3px - 0.1em); letter-spacing: 0.1em; }
   .mix-plat { width: 20px; height: 20px; }
@@ -1074,6 +1074,8 @@ body.pills-away .pill { animation-play-state: running, paused; }
     padding-bottom: max(40px, env(safe-area-inset-bottom));
     padding-left: max(12px, env(safe-area-inset-left));
   }
-  .mix { padding: 10px 10px; min-height: 70px; }
+  /* Tall enough that a two-line title keeps the same card height and still
+     has air above and below, so one- and two-line cards match. */
+  .mix { padding: 10px 10px; min-height: 76px; }
 }
 
