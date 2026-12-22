@@ -976,6 +976,10 @@
   // Keep y in sync in case it was ever stale
   MIXES.forEach(m => { m.y = Number(m.date.split('.')[2]); });
 
+  // Cards show "18 Dec": the year heading above them already gives the year.
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const shortDate = date => { const [d, m] = date.split('.').map(Number); return `${d} ${MONTHS[m - 1]}`; };
+
   const mixesEl = document.getElementById('mixes');
 
   function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c])); }
@@ -1043,7 +1047,7 @@
           </div>
           <div class="mix-body">
             <div class="mix-meta">
-              <span class="mix-date">${esc(m.date)}</span>
+              <span class="mix-date">${shortDate(m.date)}</span>
             </div>
             <div class="mix-title">${esc(m.title)}</div>
           </div>
