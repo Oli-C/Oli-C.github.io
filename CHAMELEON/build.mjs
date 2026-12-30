@@ -43,10 +43,7 @@ await build({
         path: join(root, 'vendor/three/build/three.module.js'),
       }));
       b.onResolve({ filter: /^three\/addons\// }, args => ({
-        path: args.path.replace(
-          /^three\/addons\//,
-          join(root, 'vendor/three/examples/jsm/') + '/'
-        ).replace(/\/+/g, '/'),
+        path: join(root, 'vendor/three/examples/jsm', args.path.slice('three/addons/'.length)),
       }));
     },
   }],

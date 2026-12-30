@@ -4,8 +4,8 @@
    summary. Loaded first; the other cams-*.js files build on it. */
 
 const LIBS = {
-  plyr:    'https://cdn.jsdelivr.net/npm/plyr@3.7.8/dist/plyr.min.js',
-  hls:     'https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js',
+  plyr:    'https://cdn.jsdelivr.net/npm/plyr@3.8.5/dist/plyr.min.js',
+  hls:     'https://cdn.jsdelivr.net/npm/hls.js@1.7.5/dist/hls.min.js',
   leaflet: 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js',
   coast:   'coast.js?v=402dd1ad',   // land polygons the map's swell layers stop at (tools/coast.mjs)
 };

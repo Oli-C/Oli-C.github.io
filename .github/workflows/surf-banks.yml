@@ -38,7 +38,7 @@ jobs:
           python-version: '3.12'
       - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 24
       - name: Install
         run: pip install numpy pillow imageio-ffmpeg
       - name: Read the banks
