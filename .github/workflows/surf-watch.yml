@@ -3,7 +3,7 @@ name: surf watch
 # Every 3 hours: has every moving part of the surf forecast done its job
 # recently? (SURFING/tools/watch.mjs: the worker's forecast build and history
 # runs, the IBI and model-record jobs, the buoy and gauge feeds, the page
-# counter.) Fails, so GitHub emails, naming whatever has gone stale.
+# counter; once a day, the cams.) Fails, so GitHub emails, naming whatever has gone stale.
 
 on:
   # Started every 3 hours by the surf worker (tools/worker/dispatch.js);
@@ -11,23 +11,29 @@ on:
   schedule:
     - cron: '40 2-23/6 * * *'
   workflow_dispatch:
+    inputs:
+      cams:
+        description: 'Check the cams too (otherwise once a day, on the 13 UTC run)'
+        type: boolean
+        default: false
 
 jobs:
   watch:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout: |
             SURFING/tools/watch.mjs
+            SURFING/tools/cams-live.mjs
             SURFING/tools/site.mjs
             SURFING/spots.js
             SURFING/stations.js
             SURFING/swan.js
             SURFING/score.js
           sparse-checkout-cone-mode: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 20
       - name: Check
-        run: node SURFING/tools/watch.mjs
+        run: node SURFING/tools/watch.mjs ${{ inputs.cams && '--cams' || '' }}

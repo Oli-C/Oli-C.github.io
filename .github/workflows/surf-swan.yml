@@ -49,11 +49,11 @@ jobs:
       matrix:
         area: ${{ fromJSON(inputs.areas) }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 20
       - name: Install
@@ -66,7 +66,7 @@ jobs:
         run: python SURFING/tools/swan.py prep ${{ matrix.area }}
       - name: Run SWAN
         run: python SURFING/tools/swan.py run ${{ matrix.area }} ${{ inputs.quick && '--quick' || '' }} --jobs $(nproc)
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: swan-${{ matrix.area }}
@@ -83,7 +83,7 @@ jobs:
     outputs:
       parents: ${{ steps.p.outputs.parents }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout: SURFING/tools/swan.py
           sparse-checkout-cone-mode: false
@@ -110,11 +110,11 @@ jobs:
         area: ${{ fromJSON(needs.plan.outputs.parents) }}
         periods: ['6,8,10', '12,14', '16,18']
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 20
       - name: Install
@@ -127,7 +127,7 @@ jobs:
         run: python SURFING/tools/swan.py edges ${{ matrix.area }} --periods ${{ matrix.periods }} --jobs $(nproc)
       - name: Name the artifact
         run: echo "TAG=$(echo '${{ matrix.periods }}' | tr ',' '-')" >> "$GITHUB_ENV"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: edges-${{ matrix.area }}-${{ env.TAG }}
           path: |
@@ -148,11 +148,11 @@ jobs:
         fine: ${{ fromJSON(inputs.fine) }}
         height: ${{ fromJSON(inputs.heights) }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 20
       - name: Install
@@ -161,7 +161,7 @@ jobs:
           sudo apt-get install -y -qq libgfortran5 libgomp1 > /dev/null
           curl -sL "$SWAN_URL" | tar xz -C "$RUNNER_TEMP"
           echo "SWAN_EXE=$RUNNER_TEMP/SWAN-41.51-Linux/bin/swan.exe" >> "$GITHUB_ENV"
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         if: ${{ !inputs.quick }}
         with:
           pattern: edges-*
@@ -173,7 +173,7 @@ jobs:
           ls SURFING/tools/swan-work
       - name: Run SWAN (the fine grid at one height)
         run: python SURFING/tools/swan.py fine ${{ matrix.fine }} --heights ${{ matrix.height }} ${{ inputs.quick && '--quick' || '' }} --jobs $(nproc)
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: fine-${{ matrix.fine }}-H${{ matrix.height }}
@@ -189,16 +189,16 @@ jobs:
     steps:
       # The latest master, not the commit the run started on hours ago: the
       # merge keeps what swan.js has and drops spots no longer in spots.js.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: master
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 20
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: '{swan,fine}-*'
           path: artifacts

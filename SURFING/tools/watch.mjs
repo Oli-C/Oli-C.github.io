@@ -2,7 +2,7 @@
    forecast has done its job recently, and fails (so GitHub emails) naming
    whatever has gone stale. surf-watch.yml runs it every 3 hours.
 
-     node SURFING/tools/watch.mjs
+     node SURFING/tools/watch.mjs [--cams]
 
    What it checks, and how old is too old:
      the worker's forecast build (hourly, worker cron)          3 h
@@ -18,8 +18,11 @@
                                                                  newer is noted, not failed,
                                                                  bar once a week it lasts)
      the page counter worker answering                           -
+     every cam really live (cams-live.mjs)                       once a day, on the 13 UTC run (or --cams),
+                                                                 so a dead cam is one email a day, not eight
    Exits 1 with a line per problem; prints a line per check either way. */
 import { loadSite } from './site.mjs';
+import { checkCams } from './cams-live.mjs';
 
 const SURF = 'https://surf-feedback.odj-clarke.workers.dev';
 const IPMA = 'https://api.ipma.pt/open-data/observation/meteorology/stations/';
@@ -131,6 +134,22 @@ try {
   console.log(t.ok ? 'ok    page counter answering' : 'FAIL  page counter');
   if (!t.ok) problems.push('page counter: not ok');
 } catch (e) { problems.push(`page counter: ${e.message}`); console.log('FAIL  page counter:', e.message); }
+
+if (process.argv.includes('--cams') || new Date().getUTCHours() === 13) {
+  try {
+    const cams = await checkCams(loadSite().CAMS);
+    const live = cams.filter((c) => c.state === 'live').length;
+    console.log(`${live === cams.length ? 'ok    ' : 'note  '}cams: ${live} of ${cams.length} live`);
+    for (const c of cams.filter((x) => x.state === 'unsure')) console.log(`note  cam ${c.name}: can't tell (${c.why})`);
+    // A whole host out is one problem, not one per cam.
+    const host = (c) => new URL(c.embed).hostname, down = cams.filter((c) => c.state === 'down');
+    for (const h of new Set(down.map(host))) {
+      const d = down.filter((c) => host(c) === h), all = cams.filter((c) => host(c) === h).length;
+      const lines = d.length > 3 && d.length === all ? [`all ${all} cams on ${h} are down (${d[0].why})`] : d.map((c) => `cam down, ${c.name}: ${c.why}`);
+      for (const l of lines) { problems.push(l); console.log('DOWN  ' + l); }
+    }
+  } catch (e) { problems.push(`cams: ${e.message}`); console.log('FAIL  cams:', e.message); }
+}
 
 if (problems.length) {
   for (const p of problems) console.log(`::error::${p}`);
