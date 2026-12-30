@@ -4,8 +4,8 @@
    D1 database DB (surf-history); optional rate limiters RL_READ, RL_WRITE,
    RL_AUTH, RL_ADMIN.
    Triggers: a Cron Trigger every hour, e.g. "5 * * * *".
-   Build 7ae2a030bd. */
-const WORKER_BUILD = '7ae2a030bd';
+   Build ec8e56d128. */
+const WORKER_BUILD = 'ec8e56d128';
 
 /* ===== spots.js ===== */
 /* Spots: the cams and their local knowledge — shared by index.html (live cams) and week.html (16-day outlook).
@@ -2628,11 +2628,14 @@ async function fillSynop(db) {
 // and that range can lag the data by days. So on that refusal, ask again
 // from an hour before its recorded end: anything newer comes back with it
 // (rows already stored are ignored on insert).
-async function erddapHours(ds, vars, since, retried) {
-  const r = await fetch(`${ERDDAP}${ds}.json?time,${vars.join(',')}&time%3E${since}Z&orderBy(%22time%22)`, { headers: HIST_UA });
+// Each feed gets FEED_MS in all, retry included: ten slow ones in a row must
+// not use up the cron's 15 minutes. What a feed misses, the next run picks up.
+const FEED_MS = 40e3;
+async function erddapHours(ds, vars, since, retried, signal = AbortSignal.timeout(FEED_MS)) {
+  const r = await fetch(`${ERDDAP}${ds}.json?time,${vars.join(',')}&time%3E${since}Z&orderBy(%22time%22)`, { headers: HIST_UA, signal });
   if (r.status === 404) {
     const end = (await r.text()).match(/actual_range: \S+ to (\d{4}-\d\d-\d\dT\d\d:\d\d)/);
-    if (!retried && end && end[1] < since) return erddapHours(ds, vars, new Date(Date.parse(end[1] + 'Z') - 36e5).toISOString().slice(0, 16), true);
+    if (!retried && end && end[1] < since) return erddapHours(ds, vars, new Date(Date.parse(end[1] + 'Z') - 36e5).toISOString().slice(0, 16), true, signal);
     return [];   // nothing newer
   }
   if (!r.ok) throw new Error(`${ds} ${r.status}`);
@@ -3060,10 +3063,8 @@ async function handleSat(req, env, url, json) {
    hourly cron never misses, so it starts the jobs that must run on time
    (workflow_dispatch through GitHub's API):
 
-     surf-banks.yml  the cams' bank readings, every hour 07–18 UTC
      surf-skill.yml  the models' record, every 3 hours
      surf-ibi.yml    Copernicus IBI, every 6 hours (01, 07, 13, 19 UTC)
-     surf-sat.yml    the satellite bank readings, daily at 19 UTC
      surf-watch.yml  the freshness check, every 3 hours
 
    Those have no GitHub schedule of their own, except surf-watch: it keeps
@@ -3081,10 +3082,8 @@ async function handleSat(req, env, url, json) {
    taken off the list once GitHub has it (204). /health shows what's left. */
 const GH_REPO = 'Oli-C/Oli-C.github.io';
 const DISPATCH = [
-  { file: 'surf-banks.yml', when: (h) => h >= 7 && h <= 18 },
   { file: 'surf-skill.yml', when: (h) => h % 3 === 0 },
   { file: 'surf-ibi.yml', when: (h) => h % 6 === 1 },
-  { file: 'surf-sat.yml', when: (h) => h === 19 },
   { file: 'surf-watch.yml', when: (h) => h % 3 === 1 },
 ];
 

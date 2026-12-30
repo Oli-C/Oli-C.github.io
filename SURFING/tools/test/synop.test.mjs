@@ -11,7 +11,7 @@ import { loadSite } from '../site.mjs';
 
 function load(globals = {}) {
   const site = loadSite();
-  const ctx = vm.createContext({ console, URL, CAMS: site.CAMS, km: site.km, ...globals });
+  const ctx = vm.createContext({ console, URL, AbortSignal, CAMS: site.CAMS, km: site.km, ...globals });
   for (const f of ['synop.js', 'history.js']) vm.runInContext(fs.readFileSync(new URL(`../worker/${f}`, import.meta.url), 'utf8'), ctx, { filename: f });
   return (name) => vm.runInContext(name, ctx);
 }
@@ -93,4 +93,17 @@ test('archiveBuoys: a failing EMODnet feed is listed for the run note, not throw
   assert.equal(errs.length, BUOYS.length + GAUGES.length, 'every feed named');
   assert.match(errs[0], /^buoy \S+: \S+ 503$/);
   assert.match(errs.at(-1), /^gauge \S+: \S+ 503$/);
+});
+
+test('archiveBuoys: a hanging EMODnet feed is cut off and the rest still tried', async () => {
+  const { BUOYS, GAUGES, buoyVars, ERDDAP } = loadSite();
+  const db = { prepare: () => ({ bind: () => ({ first: async () => null }) }) };
+  const limits = [];
+  const quick = { timeout: (ms) => { limits.push(ms); const c = new AbortController(); setTimeout(() => c.abort(new Error('timed out')), 5); return c.signal; } };
+  const hang = (u, { signal }) => new Promise((_, no) => signal.addEventListener('abort', () => no(signal.reason)));
+  const errs = [], feeds = BUOYS.length + GAUGES.length;
+  assert.equal(await load({ BUOYS, GAUGES, buoyVars, ERDDAP, Response, fetch: hang, AbortSignal: quick })('archiveBuoys')(db, errs), 0);
+  assert.equal(errs.length, feeds, 'every feed tried and named');
+  assert.match(errs[0], /timed out$/);
+  assert.ok(limits.reduce((x, y) => x + y, 0) <= 10 * 60e3, 'all feeds hanging still leaves the cron time to finish');
 });

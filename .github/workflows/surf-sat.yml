@@ -9,8 +9,8 @@ name: surf sat
 #
 # Secrets: FEEDBACK_URL, FEEDBACK_KEY.
 
-# Started on time by the surf worker's hourly cron (SURFING/tools/worker/
-# dispatch.js); GitHub's own schedules were often skipped.
+# Off since 30 Dec 2026 (the banks panel left the site): by hand only. To bring it
+# back, add it to DISPATCH in SURFING/tools/worker/dispatch.js.
 
 on:
   workflow_dispatch:

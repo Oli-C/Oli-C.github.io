@@ -3,10 +3,8 @@
    hourly cron never misses, so it starts the jobs that must run on time
    (workflow_dispatch through GitHub's API):
 
-     surf-banks.yml  the cams' bank readings, every hour 07–18 UTC
      surf-skill.yml  the models' record, every 3 hours
      surf-ibi.yml    Copernicus IBI, every 6 hours (01, 07, 13, 19 UTC)
-     surf-sat.yml    the satellite bank readings, daily at 19 UTC
      surf-watch.yml  the freshness check, every 3 hours
 
    Those have no GitHub schedule of their own, except surf-watch: it keeps
@@ -24,10 +22,8 @@
    taken off the list once GitHub has it (204). /health shows what's left. */
 const GH_REPO = 'Oli-C/Oli-C.github.io';
 const DISPATCH = [
-  { file: 'surf-banks.yml', when: (h) => h >= 7 && h <= 18 },
   { file: 'surf-skill.yml', when: (h) => h % 3 === 0 },
   { file: 'surf-ibi.yml', when: (h) => h % 6 === 1 },
-  { file: 'surf-sat.yml', when: (h) => h === 19 },
   { file: 'surf-watch.yml', when: (h) => h % 3 === 1 },
 ];
 
