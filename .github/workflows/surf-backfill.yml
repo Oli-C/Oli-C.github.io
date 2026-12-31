@@ -31,6 +31,9 @@ on:
         description: 'Print a breakdown a spot (months, what holds scores down)'
         type: boolean
         default: false
+      spots:
+        description: 'Only these spots (ids, comma separated; empty for all)'
+        default: ''
 
 concurrency:
   group: surf-backfill
@@ -56,8 +59,9 @@ jobs:
         env:
           COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.COPERNICUSMARINE_SERVICE_USERNAME }}
           COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}
+          SPOTS: ${{ inputs.spots }}
         run: |
-          node SURFING/tools/points.mjs > points.json
+          node SURFING/tools/points.mjs "$SPOTS" > points.json
           python SURFING/tools/copernicus.py points.json --history ${{ inputs.from }} ${{ inputs.to }} --out waves.json
       - name: Tides (the tide tables, back over the span)
         run: python SURFING/tools/tides.py history ${{ inputs.from }} ${{ inputs.to }} tides.json

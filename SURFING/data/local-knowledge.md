@@ -49,6 +49,18 @@ Confidence: **H** high, **M** medium, **L** low.
 - Changed: facing 240° (was 250°), swell 210–330°, size 0.5–2.5 m, exposure 0.65, wind 0–120°.
 - Sources: beachcam.meo.pt/livecams/arrifana/ · surf-forecast.com/breaks/Arrifana · wannasurf arrifana · mondo.surf/surf-spot/arrifana/guide/4964 · thesurfatlas.com/surfing-portugal/arrifana-surf/
 
+**Aljezur and the Costa Vicentina, added 2026-12-31** (L: mostly The Surf Atlas and surf-forecast.com, one search; facings from OSM only)
+- **odeceixe**: NW swell, E wind, best near low (surf-forecast); closes out when big, beginners in summer (Surf Atlas). MEO partner cam.
+- **amoreira**: W swell, SE wind (surf-forecast). Low tide for the north peaks, high for the bay, strong rips at the river (Surf Atlas). The Surf Atlas gives a left on one page and big outside rights on another, so neither is stated. MEO has a cam, but the partner path answers 404 and viewsurf's copy is a finished recording, so it's listed without one.
+- **monte-clerigo**: NW swell, E wind, mid tide (surf-forecast); north end best at 6-7 ft long-period, the village reef hollow above 8 ft and not for visitors (Surf Atlas). MEO partner cam.
+- **vale-figueiras**: W 5-9 ft with an E wind (Surf Atlas), WNW and SE (surf-forecast); scattered rocks, rips. No tide given. No cam.
+- **bordeira**: 5-10 ft, closes out above, rips by the south cliffs and river; the left off the cliffs only on bigger days (Surf Atlas). NW swell, SE wind, any tide (surf-forecast). No cam.
+- **amado**: NW swell, E wind, some shelter from N, tide doesn't matter (surf-forecast); holds to ~12 ft, rocks near very low tide (Surf Atlas). MEO partner cam.
+- **cordoama**: NW swell, SE wind. Tide conflicting: all stages (surf-forecast) vs a review there saying not at low. MEO partner cam.
+- **castelejo**: NW swell, SE wind, rips and rocks (surf-forecast); small A-frames in summer, steep and heavy in bigger swell (Surf Atlas). No cam found.
+- Sizes for amoreira, cordoama and castelejo, and every exposure, are our own judgement: no source gave numbers.
+- Sources: thesurfatlas.com/surfing-portugal/aljezur-surf/ · thesurfatlas.com/surfing-portugal/algarve-surf/ · surf-forecast.com/breaks/ (Praiade-Odeceixe, Amoreira, Monte-Clerigo, Vale-Figueira, Praia-do-Bordeira, Carrapateira, Praiado-Amado, Cordama, Castelejo)
+
 ## Sintra
 
 All four MEO panels are identical boilerplate (W|NW swell, E|SE wind, all tides), so they were used only where they're specific.

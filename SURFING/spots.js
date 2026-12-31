@@ -502,6 +502,53 @@ const CAMS = [
     source:  'MEO Beachcam',
   },
   {
+    id:      'odeceixe',
+    name:    'Praia de Odeceixe',
+    town:    'Odeceixe', area: 'Algarve', zone: 'Costa Vicentina',
+    country: 'Portugal',
+    tags:    ['beach break', 'river mouth', 'aljezur', 'vicentina'],
+    lat: 37.4412, lng: -8.799, faces: 287,   // from the OSM beach outline and coastline (2026-12-31), not yet checked from space
+    best: {
+      swell: [260, 330], size: [0.5, 2.0], period: 9, exposure: 0.85, wind: [50, 150], tide: { range: [0, 0.5], dir: null, text: 'low to mid' },
+      notes: 'Peaky beach break beside the mouth of the Seixe, lefts and rights, best around low tide on a NW swell with an E wind. Friendly on small days; it closes out heavily when it’s big.',
+    },
+    type:    'hls',
+    embed:   'https://video-auth1.iol.pt/beachcam/bcodeceixe/playlist.m3u8',   // MEO's partner feed (see Bicas)
+    fallback: 'https://beachcam.meo.pt/livecams/odeceixe/',
+    link:    'https://beachcam.meo.pt/livecams/odeceixe/',
+    source:  'MEO Beachcam',
+  },
+  {
+    id:      'amoreira',
+    name:    'Praia da Amoreira',
+    town:    'Aljezur', area: 'Algarve', zone: 'Costa Vicentina',
+    country: 'Portugal',
+    tags:    ['beach break', 'river mouth', 'point', 'aljezur', 'vicentina'],
+    lat: 37.3518, lng: -8.8455, faces: 288,   // from the OSM beach outline and coastline (2026-12-31), not yet checked from space
+    best: {
+      swell: [250, 325], size: [0.6, 2.2], period: 9, exposure: 0.85, wind: [60, 160], tide: { range: [0, 1], dir: null, text: 'all tides; low for the north peaks' },
+      notes: 'River-mouth beach under the dunes: low tide opens punchier peaks to the north, high tide brings the surf into the bay over the river’s banks. W swell and an E–SE wind. Strong rips where the river crosses, and rocks at the edges.',
+    },
+    type:    'none',   // MEO's cam needs their own player (partner path 404, viewsurf's copy a finished recording, 2026-12-31)
+  },
+  {
+    id:      'monte-clerigo',
+    name:    'Monte Clérigo',
+    town:    'Aljezur', area: 'Algarve', zone: 'Costa Vicentina',
+    country: 'Portugal',
+    tags:    ['beach break', 'reef', 'aljezur', 'vicentina'],
+    lat: 37.3417, lng: -8.8535, faces: 304,   // from the OSM beach outline and coastline (2026-12-31), not yet checked from space
+    best: {
+      swell: [255, 330], size: [0.6, 2.2], period: 9, exposure: 0.85, wind: [60, 160], tide: { range: [0.25, 0.75], dir: null, text: 'mid' },
+      notes: 'Sand at the north end, best on a long-period W–NW swell around head-high and a bit over, mid tide and an E wind. In front of the village it breaks over reef and rock and gets hollow when it’s big: leave that to people who know it.',
+    },
+    type:    'hls',
+    embed:   'https://video-auth1.iol.pt/beachcam/bcmonteclerigo/playlist.m3u8',   // MEO's partner feed (see Bicas)
+    fallback: 'https://beachcam.meo.pt/livecams/monte-clerigo/',
+    link:    'https://beachcam.meo.pt/livecams/monte-clerigo/',
+    source:  'MEO Beachcam',
+  },
+  {
     id:      'arrifana',
     name:    'Praia da Arrifana',
     town:    'Aljezur', area: 'Algarve', zone: 'Costa Vicentina',
@@ -513,12 +560,84 @@ const CAMS = [
       notes: 'Cliff-ringed bay open to the SW, sheltered from N wind: a sand beach break for all levels on small days (it closes out in the middle when big) and a fast, hollow right over rock at the north end by the harbour that needs a solid 1.5 m+ swell. Very consistent; autumn is best.',
     },
     type:    'hls',
-    embed:   'https://ds1-cache.quanteec.com/contents/encodings/live/a91257ec-cafd-4eeb-3436-3530-6d61-63-b7ab-31c6e7bb583bd/master.m3u8',
-    poster:  'https://ds1-cache.quanteec.com/contents/encodings/live/a91257ec-cafd-4eeb-3436-3530-6d61-63-b7ab-31c6e7bb583bd/poster.jpg',
-    fallback: 'https://gosurf.fr/webcam/fr/131/Arrifana-Praia-da-Arrifana',
-    link:    'https://gosurf.fr/webcam/fr/131/Arrifana-Praia-da-Arrifana',
-    source:  'MEO Beachcam via viewsurf',
-    thumb:   'https://films.viewsurf.com/BCarrifana_1_1.stream/media.jpg',
+    // viewsurf's copy is a finished recording (2026-12-31); MEO's partner feed still runs (see Bicas)
+    embed:   'https://video-auth1.iol.pt/beachcam/arrifana/playlist.m3u8',
+    fallback: 'https://beachcam.meo.pt/livecams/arrifana/',
+    link:    'https://beachcam.meo.pt/livecams/arrifana/',
+    source:  'MEO Beachcam',
+  },
+  {
+    id:      'vale-figueiras',
+    name:    'Vale Figueiras',
+    town:    'Aljezur', area: 'Algarve', zone: 'Costa Vicentina',
+    country: 'Portugal',
+    tags:    ['beach break', 'quiet', 'aljezur', 'vicentina'],
+    lat: 37.2472, lng: -8.8695, faces: 293,   // from the OSM beach outline and coastline (2026-12-31), not yet checked from space
+    best: {
+      swell: [255, 325], size: [0.8, 2.7], period: 9, exposure: 0.85, wind: [60, 160], tide: { range: [0, 1], dir: null, text: 'all tides' },
+      notes: 'Long, open beach down a dirt track, quieter than its neighbours: lefts and rights over sand with scattered rocks, liking a W–NW swell with some size and an E–SE wind. Rips and undertow, and few people about if it goes wrong.',
+    },
+    type:    'none',   // no public cam found (2026-12-31)
+  },
+  {
+    id:      'bordeira',
+    name:    'Praia da Bordeira',
+    town:    'Carrapateira', area: 'Algarve', zone: 'Carrapateira',
+    country: 'Portugal',
+    tags:    ['beach break', 'left', 'point', 'carrapateira', 'vicentina'],
+    lat: 37.1994, lng: -8.9015, faces: 300,   // from the OSM beach outline and coastline (2026-12-31), not yet checked from space
+    best: {
+      swell: [260, 335], size: [0.8, 3.0], period: 9, exposure: 0.85, wind: [70, 170], tide: { range: [0, 1], dir: null, text: 'all tides' },
+      notes: 'A huge beach by the river, lefts and rights over sandbars, closing out once it’s well overhead. On the bigger autumn and winter days a fast, sometimes hollow left runs off the Carrapateira cliffs at the south end, for experienced surfers. Rips by the cliffs and the river; small rocks at low tide.',
+    },
+    type:    'none',   // no public cam found (2026-12-31)
+  },
+  {
+    id:      'amado',
+    name:    'Praia do Amado',
+    town:    'Carrapateira', area: 'Algarve', zone: 'Carrapateira',
+    country: 'Portugal',
+    tags:    ['beach break', 'surf school', 'carrapateira', 'vicentina'],
+    lat: 37.168, lng: -8.9038, faces: 275,   // from the OSM beach outline and coastline (2026-12-31), not yet checked from space
+    best: {
+      swell: [250, 335], size: [0.6, 3.0], period: 9, exposure: 0.85, wind: [40, 140], tide: { range: [0, 1], dir: null, text: 'all tides' },
+      notes: 'The coast’s swell magnet and surf-school beach: peaks both ways along the bay, whitewater for learners, and rights across the bay on big days. NW swell and an E wind, with a little shelter from the north. Rips, and rocks that hide just under the surface around low tide.',
+    },
+    type:    'hls',
+    embed:   'https://video-auth1.iol.pt/beachcam/bcamado/playlist.m3u8',   // MEO's partner feed (see Bicas)
+    fallback: 'https://beachcam.meo.pt/livecams/praia-do-amado/',
+    link:    'https://beachcam.meo.pt/livecams/praia-do-amado/',
+    source:  'MEO Beachcam',
+  },
+  {
+    id:      'cordoama',
+    name:    'Praia da Cordoama',
+    town:    'Vila do Bispo', area: 'Algarve', zone: 'Vila do Bispo',
+    country: 'Portugal',
+    tags:    ['beach break', 'vila do bispo', 'vicentina'],
+    lat: 37.1088, lng: -8.938, faces: 304,   // from the OSM beach outline and coastline (2026-12-31), not yet checked from space
+    best: {
+      swell: [265, 335], size: [0.6, 2.5], period: 9, exposure: 0.85, wind: [80, 180], tide: { range: [0.3, 1], dir: null, text: 'mid to high' },
+      notes: 'Long exposed beach under high cliffs, sandbars with the odd rock, liking a NW groundswell and an E–SE wind. Mid to high tide is the safer bet. Strong rips; big and heavy in winter.',
+    },
+    type:    'hls',
+    embed:   'https://video-auth1.iol.pt/beachcam/cordoama/playlist.m3u8',   // MEO's partner feed (see Bicas)
+    fallback: 'https://beachcam.meo.pt/livecams/cordoama/',
+    link:    'https://beachcam.meo.pt/livecams/cordoama/',
+    source:  'MEO Beachcam',
+  },
+  {
+    id:      'castelejo',
+    name:    'Praia do Castelejo',
+    town:    'Vila do Bispo', area: 'Algarve', zone: 'Vila do Bispo',
+    country: 'Portugal',
+    tags:    ['beach break', 'vila do bispo', 'vicentina'],
+    lat: 37.1004, lng: -8.9465, faces: 305,   // from the OSM beach outline and coastline (2026-12-31), not yet checked from space
+    best: {
+      swell: [265, 335], size: [0.6, 2.2], period: 9, exposure: 0.85, wind: [80, 180], tide: { range: [0, 1], dir: null, text: 'all tides' },
+      notes: 'Next bay south of Cordoama: small A-frames in summer, steep heavy lefts and rights off a central peak in a bigger swell. NW swell and an E–SE wind. Rips and scattered rocks, and it gets busy when it’s on.',
+    },
+    type:    'none',   // no public cam found (2026-12-31)
   },
   {
     id:      'ribeira-d-ilhas',

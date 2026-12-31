@@ -76,6 +76,8 @@ AREAS = {
     'peniche':  {'box': (-9.75, 39.20, -9.25, 39.55), 'res': 0.00125, 'spots': ['peniche-lagide', 'peniche-supertubos']},
     'nazare':   {'box': (-9.50, 39.45, -9.03, 39.80), 'res': 0.00125, 'spots': ['nazare-norte']},
     'arrifana': {'box': (-9.15, 37.15, -8.84, 37.45), 'res': 0.00125, 'spots': ['arrifana']},
+    'aljezur':  {'box': (-9.12, 37.17, -8.77, 37.53), 'res': 0.00125, 'spots': ['odeceixe', 'amoreira', 'monte-clerigo', 'vale-figueiras']},
+    'carrapateira': {'box': (-9.22, 37.01, -8.87, 37.28), 'res': 0.00125, 'spots': ['bordeira', 'amado', 'cordoama', 'castelejo']},
 }
 # Fine grids, nested in an area: (W, S, E, N), resolution in degrees.
 FINE = {
