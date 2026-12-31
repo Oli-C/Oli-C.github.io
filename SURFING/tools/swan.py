@@ -99,8 +99,8 @@ TRANSECT_STEP = 20           # m between points on a spot's line out to sea
 TRANSECT_DEPTH = 15.0        # m: the line runs out to this depth
 NEST_STEP = 0.002            # degrees between the edge spectra an area writes for a fine grid
 
-WCS = ('https://ows.emodnet-bathymetry.eu/wcs?service=WCS&version=1.0.0&request=GetCoverage&coverage=emodnet:mean'
-       '&crs=EPSG:4326&bbox={w},{s},{e},{n}&resx={r}&resy={r}&format=image/tiff')
+WCS = ('https://ows.emodnet-bathymetry.eu/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageId=emodnet__mean'
+       '&subset=Lat({s:.6f},{n:.6f})&subset=Long({w:.6f},{e:.6f})&format=image/tiff')
 
 
 # ---------- the spots and the coastline, from the site's own files ----------
@@ -142,21 +142,39 @@ def inside(lat, lng, ring):
 
 # ---------- prep ----------
 def fetch_bathy(box, res):
+    """Elevation (m) at the centres of a res-degree grid over the box, row 0
+    the north edge. The service only gives its own grid (WCS 2.0.1; it
+    dropped 1.0.0, which resampled, in 2026), so it's interpolated here."""
     w, s, e, n = box
-    url = WCS.format(w=w, s=s, e=e, n=n, r=res)
+    pad = 3 * NATIVE
+    url = WCS.format(w=w - pad, s=s - pad, e=e + pad, n=n + pad)
     for attempt in range(5):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'allfield-surf-swan/1'}), timeout=600) as r:
                 data = r.read()
+            if data[:2] not in (b'II', b'MM'):   # an error comes back as XML with a 200
+                raise RuntimeError('EMODnet said: ' + data[:600].decode('utf-8', 'replace'))
             break
-        except Exception as e:
+        except Exception as err:
             if attempt == 4:
                 raise
-            print('  bathymetry retry:', e)
+            print('  bathymetry retry:', err)
             time.sleep(20 * (attempt + 1))
     import io
     import tifffile
-    return tifffile.imread(io.BytesIO(data)).astype(float)   # elevation, m; row 0 is the north edge
+    with tifffile.TiffFile(io.BytesIO(data)) as t:
+        z = t.pages[0].asarray().astype(float)
+        m = t.pages[0].tags['ModelTransformationTag'].value   # lng = m0 i + m3, lat = m5 j + m7, from the corner
+    dx, x0, dy, y0 = m[0], m[3], -m[5], m[7]
+    ny, nx = int(round((n - s) / res)), int(round((e - w) / res))
+    lats = n - (np.arange(ny) + 0.5) * res
+    lngs = w + (np.arange(nx) + 0.5) * res
+    fy = np.clip((y0 - lats) / dy - 0.5, 0, z.shape[0] - 1.001)   # cell centres
+    fx = np.clip((lngs - x0) / dx - 0.5, 0, z.shape[1] - 1.001)
+    iy, ix = fy.astype(int), fx.astype(int)
+    ty, tx = (fy - iy)[:, None], (fx - ix)[None, :]
+    return ((z[np.ix_(iy, ix)] * (1 - tx) + z[np.ix_(iy, ix + 1)] * tx) * (1 - ty)
+            + (z[np.ix_(iy + 1, ix)] * (1 - tx) + z[np.ix_(iy + 1, ix + 1)] * tx) * ty)
 
 
 def prep(area):
